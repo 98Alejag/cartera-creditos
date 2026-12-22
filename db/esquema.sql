@@ -5,6 +5,7 @@ CREATE TABLE IF NOT EXISTS creditos (
   id             INT AUTO_INCREMENT PRIMARY KEY,
   cedula         VARCHAR(10)  NOT NULL,
   nombre         VARCHAR(120) NOT NULL,
+  equipo         VARCHAR(80)  NOT NULL,           -- celular que se compra a crédito
   valor_equipo   INT NOT NULL,
   cuota_inicial  INT NOT NULL,
   numero_cuotas  TINYINT NOT NULL,
@@ -65,7 +66,7 @@ CREATE TABLE IF NOT EXISTS pagos_anulados (
 -- "Hoy" es la fecha de Colombia (UTC-5), sin depender del reloj del servidor.
 CREATE OR REPLACE SQL SECURITY INVOKER VIEW vista_creditos AS
 SELECT
-  c.id, c.cedula, c.nombre, c.valor_equipo, c.cuota_inicial, c.numero_cuotas,
+  c.id, c.cedula, c.nombre, c.equipo, c.valor_equipo, c.cuota_inicial, c.numero_cuotas,
   c.fecha_inicio, c.total_a_pagar,
   CAST(SUM(q.valor - q.valor_pagado) AS SIGNED) AS saldo,
   CASE

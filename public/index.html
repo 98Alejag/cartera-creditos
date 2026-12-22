@@ -4,14 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Créditos</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
+  <header>
+  <strong class="marca">Cartera de créditos</strong>
   <nav>
-    <a href="index.html">Créditos</a>
+    <a href="index.html" aria-current="page">Créditos</a>
     <a href="crear.html">Crear crédito</a>
     <a href="pago.html">Registrar pago</a>
   </nav>
+  </header>
+  <main>
   <h1 id="titulo">Créditos</h1>
   <p id="mensaje" role="alert" hidden></p>
   <form id="form-busqueda">
@@ -20,10 +25,11 @@
   </form>
   <div class="tabla">
     <table>
-      <thead><tr><th>Cédula</th><th>Cliente</th><th>Saldo</th><th>Estado</th><th></th></tr></thead>
+      <thead><tr><th>Cédula</th><th>Cliente</th><th>Celular</th><th>Saldo</th><th>Estado</th><th></th></tr></thead>
       <tbody id="lista"></tbody>
     </table>
   </div>
+  </main>
   <script src="comun.js"></script>
   <script src="lista.js"></script>
 </body>

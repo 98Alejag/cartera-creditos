@@ -7,7 +7,7 @@ import { CrearCreditoDto, RegistrarPagoDto } from './dto';
 import { Credito, Cuota, Pago, PagoCuota } from './entidades';
 import { calcularSaldo, calcularTotal, generarPlan, repartirPago } from './reglas';
 
-const COLUMNAS_CREDITO = `id, cedula, nombre, valor_equipo AS valorEquipo, cuota_inicial AS cuotaInicial,
+const COLUMNAS_CREDITO = `id, cedula, nombre, equipo, valor_equipo AS valorEquipo, cuota_inicial AS cuotaInicial,
   numero_cuotas AS numeroCuotas, fecha_inicio AS fechaInicio, total_a_pagar AS totalAPagar, saldo, estado`;
 
 @Injectable()
@@ -33,12 +33,19 @@ export class CreditosService {
     return this.ver(id);
   }
 
-  listar(cedula = '') {
+  // activos=true devuelve los créditos con saldo de UNA cédula completa, para registrar pagos.
+  listar(cedula = '', activos = false) {
     if (!/^\d{0,10}$/.test(cedula)) {
       throw new BadRequestException('La búsqueda por cédula solo admite dígitos');
     }
+    if (activos && !/^\d{6,10}$/.test(cedula)) {
+      throw new BadRequestException('Escribe la cédula completa, de 6 a 10 dígitos');
+    }
+    const filtro = activos ? 'cedula = ? AND saldo > 0' : 'cedula LIKE ?';
     return this.db
-      .query(`SELECT ${COLUMNAS_CREDITO} FROM vista_creditos WHERE cedula LIKE ? ORDER BY id DESC`, [`${cedula}%`])
+      .query(`SELECT ${COLUMNAS_CREDITO} FROM vista_creditos WHERE ${filtro} ORDER BY id DESC`, [
+        activos ? cedula : `${cedula}%`,
+      ])
       .then((filas: any[]) => filas.map(conSaldoNumerico));
   }
 

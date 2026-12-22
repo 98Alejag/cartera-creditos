@@ -13,8 +13,8 @@ export class CreditosController {
   }
 
   @Get()
-  listar(@Query('cedula') cedula?: string) {
-    return this.servicio.listar(cedula);
+  listar(@Query('cedula') cedula?: string, @Query('activos') activos?: string) {
+    return this.servicio.listar(cedula, activos === 'true');
   }
 
   @Get(':id')

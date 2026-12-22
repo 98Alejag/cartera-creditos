@@ -4,25 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Registrar pago</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
+  <header>
+  <strong class="marca">Cartera de créditos</strong>
   <nav>
     <a href="index.html">Créditos</a>
     <a href="crear.html">Crear crédito</a>
-    <a href="pago.html">Registrar pago</a>
+    <a href="pago.html" aria-current="page">Registrar pago</a>
   </nav>
+  </header>
+  <main>
   <h1 id="titulo">Registrar pago</h1>
   <p id="mensaje" role="alert" hidden></p>
-  <form id="form-pago">
-    <label>Crédito <select name="credito" required></select></label>
+  <form id="form-cliente">
+    <label>Cédula del cliente <input name="cedula" inputmode="numeric" required></label>
+    <button>Buscar créditos</button>
+  </form>
+  <form id="form-pago" hidden>
+    <fieldset>
+      <legend>Elige el crédito que vas a pagar</legend>
+      <div id="creditos" class="opciones"></div>
+    </fieldset>
     <label>Monto <input name="monto" type="number" required></label>
     <label>Fecha del pago <input name="fecha" type="date" required></label>
     <label>Referencia <input name="referencia" required></label>
     <button>Registrar</button>
   </form>
-  <p id="resumen"></p>
   <div id="aplicacion"></div>
+  </main>
   <script src="comun.js"></script>
   <script src="pago.js"></script>
 </body>

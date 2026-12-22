@@ -4,11 +4,11 @@ async function verCredito() {
   const c = await api('/' + encodeURIComponent(id));
   $('#titulo').textContent = `Crédito ${c.id}: ${c.nombre} (${c.cedula})`;
   $('#resumen').textContent =
-    `Total a pagar ${pesos(c.totalAPagar)}. Saldo ${pesos(c.saldo)}. Estado: ${estados[c.estado]}.`;
+    `${c.equipo}. Total a pagar ${pesos(c.totalAPagar)}. Saldo ${pesos(c.saldo)}. Estado: ${estados[c.estado]}.`;
   $('#ir-a-pagar').href = `pago.html?id=${c.id}`;
   $('#ir-a-pagar').hidden = c.saldo === 0;
   $('#cuotas').replaceChildren(...c.cuotas.map((q) =>
-    fila([q.numero, q.fechaVencimiento, pesos(q.valor), pesos(q.valorPagado), estados[q.estado]])));
+    fila([q.numero, q.fechaVencimiento, pesos(q.valor), pesos(q.valorPagado), etiqueta(q.estado)])));
   $('#pagos').replaceChildren(...c.pagos.map((p) => fila([p.referencia, p.fecha, pesos(p.monto)])));
 }
 

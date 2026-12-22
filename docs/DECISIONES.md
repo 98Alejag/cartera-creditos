@@ -11,6 +11,8 @@ El enunciado deja puntos abiertos. Estas son las decisiones.
 | Estado de crédito y saldo | No se guardan. La vista `vista_creditos` los calcula. |
 | Fecha de hoy | La de Colombia (UTC-5). |
 | Mora | Más de 3 días de vencida. Con 3 días sigue al día. |
+| Celular del crédito | Se guarda marca y modelo. Un cliente puede tener varios créditos abiertos y así se distinguen. |
+| Colores | Tomados de celutecn.com. No uso su logo. |
 | Fecha del pago | Solo hoy. El enunciado prohíbe fechas futuras y yo agregué que tampoco se admiten anteriores, para evitar registros retroactivos. |
 | Fecha de inicio posterior a hoy | Se permite. El ejemplo del enunciado tiene inicio en 2027. |
 | Datos de ejemplo | Cargan pagos de meses anteriores sin pasar por el API. |

@@ -5,6 +5,7 @@ export class Credito {
   @PrimaryGeneratedColumn() id: number;
   @Column() cedula: string;
   @Column() nombre: string;
+  @Column() equipo: string;
   @Column({ name: 'valor_equipo', type: 'int' }) valorEquipo: number;
   @Column({ name: 'cuota_inicial', type: 'int' }) cuotaInicial: number;
   @Column({ name: 'numero_cuotas', type: 'tinyint' }) numeroCuotas: number;

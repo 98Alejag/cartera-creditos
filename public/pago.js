@@ -1,3 +1,4 @@
+const formCliente = $('#form-cliente');
 const form = $('#form-pago');
 // El formulario solo permite hoy. El API vuelve a validarlo.
 const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota' }).format(new Date());
@@ -6,27 +7,49 @@ function prepararFecha() {
   form.fecha.min = form.fecha.max = form.fecha.value = hoy;
 }
 
-async function cargarCreditos(seleccionado) {
-  const creditos = await api('');
-  const opciones = creditos
-    .filter((c) => c.saldo > 0 || String(c.id) === seleccionado)
-    .map((c) => new Option(`${c.cedula} - ${c.nombre} (crédito ${c.id})`, c.id));
-  form.credito.replaceChildren(new Option('Elige un crédito', ''), ...opciones);
-  form.credito.value = seleccionado ?? '';
-  mostrarSaldo(creditos.find((c) => String(c.id) === form.credito.value));
+// Una tarjeta por cada crédito activo del cliente.
+function opcion(c, seleccionado) {
+  const radio = document.createElement('input');
+  radio.type = 'radio';
+  radio.name = 'credito';
+  radio.value = c.id;
+  radio.required = true;
+  radio.checked = String(c.id) === seleccionado;
+
+  const equipo = document.createElement('strong');
+  equipo.textContent = c.equipo;
+  const detalle = document.createElement('span');
+  detalle.textContent = `Crédito ${c.id} de ${c.nombre}. Saldo ${pesos(c.saldo)}.`;
+
+  const tarjeta = document.createElement('label');
+  tarjeta.className = 'opcion';
+  tarjeta.append(radio, equipo, detalle, etiqueta(c.estado));
+  return tarjeta;
 }
 
-function mostrarSaldo(c) {
-  $('#resumen').textContent = c ? `Saldo ${pesos(c.saldo)}. Estado: ${estados[c.estado]}.` : '';
+async function buscarCreditos(seleccionado) {
+  form.hidden = true;
+  const cedula = formCliente.cedula.value.trim();
+  const creditos = await api(`?activos=true&cedula=${encodeURIComponent(cedula)}`);
+  // Si solo hay un crédito activo, queda elegido.
+  if (creditos.length === 1) seleccionado = String(creditos[0].id);
+  $('#creditos').replaceChildren(...creditos.map((c) => opcion(c, seleccionado)));
+  form.hidden = creditos.length === 0;
+  return creditos.length;
 }
 
-form.credito.addEventListener('change', () => ejecutar(async () => {
+formCliente.cedula.addEventListener('input', () => {
+  form.hidden = true;
   $('#aplicacion').replaceChildren();
-  mostrarSaldo(form.credito.value ? await api('/' + form.credito.value) : null);
-}));
+});
+
+alEnviar('#form-cliente', async () => {
+  $('#aplicacion').replaceChildren();
+  if (!(await buscarCreditos())) mostrarMensaje('Esa cédula no tiene créditos activos.', true);
+});
 
 alEnviar('#form-pago', async () => {
-  const id = form.credito.value;
+  const id = form.elements.credito.value;
   const r = await api(`/${id}/pagos`, {
     monto: Number(form.monto.value), fecha: form.fecha.value, referencia: form.referencia.value,
   });
@@ -40,11 +63,19 @@ alEnviar('#form-pago', async () => {
     `El pago ${r.pago.referencia} se aplicó así:`, lista, enlace('Ver el plan de cuotas', `credito.html?id=${id}`));
   form.reset();
   prepararFecha();
-  await cargarCreditos(id);
+  await buscarCreditos(id);
   mostrarMensaje(r.duplicado
     ? 'Esa referencia ya estaba registrada. No se guardó otro pago.'
     : 'Pago registrado.');
 });
 
 prepararFecha();
-ejecutar(() => cargarCreditos(idDeLaUrl()));
+
+// Al llegar desde "Pagar", carga la cédula y deja elegido ese crédito.
+if (idDeLaUrl()) {
+  ejecutar(async () => {
+    const credito = await api('/' + encodeURIComponent(idDeLaUrl()));
+    formCliente.cedula.value = credito.cedula;
+    await buscarCreditos(String(credito.id));
+  });
+}

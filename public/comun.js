@@ -25,6 +25,14 @@ function mostrarMensaje(texto, esError) {
   p.hidden = false;
 }
 
+// Estado con color según su valor.
+function etiqueta(estado) {
+  const span = document.createElement('span');
+  span.className = `etiqueta ${estado}`;
+  span.textContent = estados[estado];
+  return span;
+}
+
 // textContent y append evitan que un nombre con HTML se ejecute en la página.
 function fila(valores) {
   const tr = document.createElement('tr');

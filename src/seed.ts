@@ -41,11 +41,15 @@ async function cargar() {
     return app.close();
   }
 
+  const equipos = ['Samsung Galaxy A16', 'Motorola Moto G35', 'Xiaomi Redmi 14C', 'Tecno Spark 30'];
+
   for (const [i, [meses, dias, valor, inicial, cuotas, pagadas]] of CASOS.entries()) {
     const fechaInicio = restarDias(sumarMeses(hoy, -meses), dias);
     const credito = await servicio.crear({
-      cedula: String(1000000001 + i),
-      nombre: `Cliente de Prueba ${i + 1}`,
+      // Los créditos 4 y 5 son del mismo cliente: una persona puede tener varios abiertos.
+      cedula: String(1000000001 + (i === 4 ? 3 : i)),
+      nombre: `Cliente de Prueba ${i === 4 ? 4 : i + 1}`,
+      equipo: equipos[i % equipos.length],
       valorEquipo: valor,
       cuotaInicial: inicial,
       numeroCuotas: cuotas,

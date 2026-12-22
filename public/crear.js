@@ -3,6 +3,7 @@ alEnviar('#form-credito', async (form) => {
   const credito = await api('', {
     cedula: d.cedula.trim(),
     nombre: d.nombre,
+    equipo: d.equipo,
     valorEquipo: Number(d.valorEquipo),
     cuotaInicial: Number(d.cuotaInicial),
     numeroCuotas: Number(d.numeroCuotas),

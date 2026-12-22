@@ -26,6 +26,12 @@ export class CrearCreditoDto {
   @MaxLength(120, { message: 'El nombre admite máximo 120 caracteres' })
   nombre: string;
 
+  @Recortar()
+  @IsString({ message: 'El celular es obligatorio' })
+  @IsNotEmpty({ message: 'El celular es obligatorio' })
+  @MaxLength(80, { message: 'El celular admite máximo 80 caracteres' })
+  equipo: string;
+
   @IsInt({ message: 'El valor del equipo debe ser un número entero' })
   @Min(1000, { message: 'El valor del equipo debe ser de mínimo $1.000' })
   @Max(VALOR_MAXIMO, { message: 'El valor del equipo supera el máximo de $100.000.000' })

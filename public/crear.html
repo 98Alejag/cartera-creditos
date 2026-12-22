@@ -4,25 +4,32 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Crear crédito</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
+  <header>
+  <strong class="marca">Cartera de créditos</strong>
   <nav>
     <a href="index.html">Créditos</a>
-    <a href="crear.html">Crear crédito</a>
+    <a href="crear.html" aria-current="page">Crear crédito</a>
     <a href="pago.html">Registrar pago</a>
   </nav>
+  </header>
+  <main>
   <h1 id="titulo">Crear crédito</h1>
   <p id="mensaje" role="alert" hidden></p>
   <form id="form-credito">
     <label>Cédula <input name="cedula" inputmode="numeric" required></label>
     <label>Nombre <input name="nombre" required></label>
+    <label>Celular (marca y modelo) <input name="equipo" maxlength="80" required></label>
     <label>Valor del equipo <input name="valorEquipo" type="number" required></label>
     <label>Cuota inicial <input name="cuotaInicial" type="number" required></label>
     <label>Número de cuotas <input name="numeroCuotas" type="number" required></label>
     <label>Fecha de inicio <input name="fechaInicio" type="date" required></label>
     <button>Guardar</button>
   </form>
+  </main>
   <script src="comun.js"></script>
   <script src="crear.js"></script>
 </body>

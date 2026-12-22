@@ -40,8 +40,9 @@ En PowerShell: `$env:DB_NAME="cartera_test"` y luego los dos comandos.
 
 | Método | Ruta | Uso |
 | --- | --- | --- |
-| POST | /api/creditos | Crear crédito: cedula, nombre, valorEquipo, cuotaInicial, numeroCuotas, fechaInicio |
+| POST | /api/creditos | Crear crédito: cedula, nombre, equipo, valorEquipo, cuotaInicial, numeroCuotas, fechaInicio |
 | GET | /api/creditos?cedula=123 | Listar y buscar (la cédula busca por su inicio) |
+| GET | /api/creditos?cedula=1000000004&activos=true | Créditos con saldo de una cédula completa |
 | GET | /api/creditos/:id | Plan de cuotas y pagos |
 | POST | /api/creditos/:id/pagos | Registrar pago: monto, fecha, referencia |
 

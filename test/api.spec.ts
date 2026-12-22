@@ -13,7 +13,7 @@ describe('API de créditos', () => {
   let app: NestExpressApplication;
   const http = () => request(app.getHttpServer());
   const base = {
-    cedula: '123456', nombre: 'Prueba', valorEquipo: 1_200_000, cuotaInicial: 200_000,
+    cedula: '123456', nombre: 'Prueba', equipo: 'Celular de prueba', valorEquipo: 1_200_000, cuotaInicial: 200_000,
     numeroCuotas: 6, fechaInicio: '2027-01-31',
   };
   const crear = async () => (await http().post('/api/creditos').send(base).expect(201)).body;
@@ -87,7 +87,7 @@ describe('API de créditos', () => {
   it.each([
     { cedula: '12a456' }, { cedula: '12345' }, { cuotaInicial: 1_200_000 }, { numeroCuotas: 13 },
     { numeroCuotas: 0 }, { valorEquipo: 1000.5 }, { valorEquipo: '1200000' }, { fechaInicio: '2027-02-30' },
-    { nombre: '   ' }, { extra: 1 },
+    { nombre: '   ' }, { equipo: '' }, { extra: 1 },
   ])('rechaza crédito inválido %o', async (cambio) => {
     await http().post('/api/creditos').send({ ...base, ...cambio }).expect(400);
   });
@@ -97,6 +97,17 @@ describe('API de créditos', () => {
     await pagar(credito.id, 1000, 'P-1', '2026-01-15').expect(400);
     const detalle = (await http().get(`/api/creditos/${credito.id}`)).body;
     expect(detalle.pagos).toHaveLength(0);
+  });
+
+  it('lista solo los créditos activos de una cédula completa', async () => {
+    const enviar = (cedula: string) => http().post('/api/creditos').send({ ...base, cedula }).expect(201);
+    const [a, b] = [(await enviar('7777777')).body, (await enviar('7777777')).body];
+    await enviar('77777778');
+    await pagar(a.id, 1_120_000, 'Q-1').expect(201);
+
+    const { body } = await http().get('/api/creditos?cedula=7777777&activos=true').expect(200);
+    expect(body.map((c: any) => c.id)).toEqual([b.id]);
+    await http().get('/api/creditos?cedula=777&activos=true').expect(400);
   });
 
   it('rechaza monto cero y fecha futura', async () => {
