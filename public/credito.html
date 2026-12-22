@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalle del crédito</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html">Créditos</a>
+    <a href="crear.html">Crear crédito</a>
+    <a href="pago.html">Registrar pago</a>
+  </nav>
+  <h1 id="titulo">Detalle del crédito</h1>
+  <p id="mensaje" role="alert" hidden></p>
+  <p id="resumen"></p>
+  <p><a id="ir-a-pagar" href="pago.html">Registrar un pago a este crédito</a></p>
+  <h2>Plan de cuotas</h2>
+  <div class="tabla">
+    <table>
+      <thead><tr><th>N.º</th><th>Vence</th><th>Valor</th><th>Pagado</th><th>Estado</th></tr></thead>
+      <tbody id="cuotas"></tbody>
+    </table>
+  </div>
+  <h2>Pagos recibidos</h2>
+  <div class="tabla">
+    <table>
+      <thead><tr><th>Referencia</th><th>Fecha</th><th>Monto</th></tr></thead>
+      <tbody id="pagos"></tbody>
+    </table>
+  </div>
+  <script src="comun.js"></script>
+  <script src="credito.js"></script>
+</body>
+</html>

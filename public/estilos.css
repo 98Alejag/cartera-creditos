@@ -9,3 +9,5 @@ th, td { border-bottom: 1px solid #e5e5e5; padding: 6px; text-align: left; }
 #mensaje { padding: 10px; border-radius: 4px; position: sticky; top: 0; }
 #mensaje.error { background: #fde8e8; color: #8a1f1f; }
 #mensaje.ok { background: #e6f4ea; color: #1e5b2f; }
+nav { display: flex; gap: 16px; padding-bottom: 8px; border-bottom: 1px solid #ddd; }
+select { font: inherit; padding: 6px 8px; max-width: 100%; }

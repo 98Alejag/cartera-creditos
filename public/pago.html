@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registrar pago</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html">Créditos</a>
+    <a href="crear.html">Crear crédito</a>
+    <a href="pago.html">Registrar pago</a>
+  </nav>
+  <h1 id="titulo">Registrar pago</h1>
+  <p id="mensaje" role="alert" hidden></p>
+  <form id="form-pago">
+    <label>Crédito <select name="credito" required></select></label>
+    <label>Monto <input name="monto" type="number" required></label>
+    <label>Fecha del pago <input name="fecha" type="date" required></label>
+    <label>Referencia <input name="referencia" required></label>
+    <button>Registrar</button>
+  </form>
+  <p id="resumen"></p>
+  <div id="aplicacion"></div>
+  <script src="comun.js"></script>
+  <script src="pago.js"></script>
+</body>
+</html>
