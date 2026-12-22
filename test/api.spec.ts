@@ -110,14 +110,6 @@ describe('API de créditos', () => {
     await http().get('/api/creditos?cedula=777&activos=true').expect(400);
   });
 
-  it('sugiere una referencia que cambia solo al guardar un pago', async () => {
-    const credito = await crear();
-    expect(credito.referenciaSugerida).toBe(`123456-${credito.id}-1`);
-    await pagar(credito.id, 1000, credito.referenciaSugerida).expect(201);
-    const { body } = await http().get(`/api/creditos/${credito.id}`);
-    expect(body.referenciaSugerida).toBe(`123456-${credito.id}-2`);
-  });
-
   it('rechaza monto cero y fecha futura', async () => {
     const credito = await crear();
     await pagar(credito.id, 0, 'H-1').expect(400);

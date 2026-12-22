@@ -67,9 +67,6 @@ export class CreditosService {
         estado: estadoCuota(c, hoy),
       })),
       pagos: pagos.map(({ id, referencia, monto, fecha }) => ({ id, referencia, monto, fecha })),
-      // Cédula, crédito y número de pago. Cambia solo cuando se guarda un pago,
-      // así un reintento usa la misma referencia y no se duplica (R7).
-      referenciaSugerida: `${credito.cedula}-${id}-${pagos.length + 1}`,
     };
   }
 
