@@ -6,6 +6,7 @@ import { NestExpressApplication } from '@nestjs/platform-express';
 import request from 'supertest';
 import { DataSource } from 'typeorm';
 import { AppModule } from '../src/app.module';
+import { hoyColombia } from '../src/common/fechas';
 import { configurar } from '../src/configurar';
 
 describe('API de créditos', () => {
@@ -16,7 +17,7 @@ describe('API de créditos', () => {
     numeroCuotas: 6, fechaInicio: '2027-01-31',
   };
   const crear = async () => (await http().post('/api/creditos').send(base).expect(201)).body;
-  const pagar = (id: number, monto: number, referencia: string, fecha = '2026-01-15') =>
+  const pagar = (id: number, monto: number, referencia: string, fecha = hoyColombia()) =>
     http().post(`/api/creditos/${id}/pagos`).send({ monto, referencia, fecha });
 
   beforeAll(async () => {
@@ -89,6 +90,13 @@ describe('API de créditos', () => {
     { nombre: '   ' }, { extra: 1 },
   ])('rechaza crédito inválido %o', async (cambio) => {
     await http().post('/api/creditos').send({ ...base, ...cambio }).expect(400);
+  });
+
+  it('rechaza una fecha anterior a hoy sin guardar nada', async () => {
+    const credito = await crear();
+    await pagar(credito.id, 1000, 'P-1', '2026-01-15').expect(400);
+    const detalle = (await http().get(`/api/creditos/${credito.id}`)).body;
+    expect(detalle.pagos).toHaveLength(0);
   });
 
   it('rechaza monto cero y fecha futura', async () => {

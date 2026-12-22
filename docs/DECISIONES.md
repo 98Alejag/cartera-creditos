@@ -11,7 +11,9 @@ El enunciado deja puntos abiertos. Estas son las decisiones.
 | Estado de crédito y saldo | No se guardan. La vista `vista_creditos` los calcula. |
 | Fecha de hoy | La de Colombia (UTC-5). |
 | Mora | Más de 3 días de vencida. Con 3 días sigue al día. |
-| Fecha de pago anterior al inicio | Se permite. El ejemplo del enunciado tiene inicio en 2027. |
+| Fecha del pago | Solo hoy. El enunciado prohíbe fechas futuras y yo agregué que tampoco se admiten anteriores, para evitar registros retroactivos. |
+| Fecha de inicio posterior a hoy | Se permite. El ejemplo del enunciado tiene inicio en 2027. |
+| Datos de ejemplo | Cargan pagos de meses anteriores sin pasar por el API. |
 | Orden de aplicación | Los pagos se aplican en el orden en que se registran. |
 | Redondeo | Medio peso o más sube. |
 | Límites | Equipo entre $1.000 y $100.000.000. |

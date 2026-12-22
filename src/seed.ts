@@ -59,7 +59,7 @@ async function cargar() {
         monto: completa ? cuota.valor : Math.floor(cuota.valor / 2),
         fecha: cuota.fechaVencimiento < hoy ? cuota.fechaVencimiento : hoy,
         referencia: `DEMO-${i + 1}-${n}`,
-      });
+      }, true);
     }
   }
   console.log(`Se cargaron ${CASOS.length} créditos de ejemplo.`);
