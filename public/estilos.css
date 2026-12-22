@@ -1,0 +1,11 @@
+body { font-family: system-ui, sans-serif; max-width: 900px; margin: 0 auto; padding: 16px; color: #1c1c1c; }
+section { border-top: 1px solid #ddd; padding: 8px 0 16px; }
+form { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 12px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+input, button { font: inherit; padding: 6px 8px; }
+.tabla { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border-bottom: 1px solid #e5e5e5; padding: 6px; text-align: left; }
+#mensaje { padding: 10px; border-radius: 4px; position: sticky; top: 0; }
+#mensaje.error { background: #fde8e8; color: #8a1f1f; }
+#mensaje.ok { background: #e6f4ea; color: #1e5b2f; }

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cartera de créditos</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <h1>Cartera de créditos</h1>
+  <p id="mensaje" role="alert" hidden></p>
+
+  <section>
+    <h2>Crear crédito</h2>
+    <form id="form-credito">
+      <label>Cédula <input name="cedula" inputmode="numeric" required></label>
+      <label>Nombre <input name="nombre" required></label>
+      <label>Valor del equipo <input name="valorEquipo" type="number" required></label>
+      <label>Cuota inicial <input name="cuotaInicial" type="number" required></label>
+      <label>Número de cuotas <input name="numeroCuotas" type="number" required></label>
+      <label>Fecha de inicio <input name="fechaInicio" type="date" required></label>
+      <button>Guardar</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Créditos</h2>
+    <form id="form-busqueda">
+      <label>Buscar por cédula <input name="cedula" inputmode="numeric"></label>
+      <button>Buscar</button>
+    </form>
+    <div class="tabla">
+      <table>
+        <thead><tr><th>Cédula</th><th>Cliente</th><th>Saldo</th><th>Estado</th><th></th></tr></thead>
+        <tbody id="lista"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="detalle" hidden>
+    <h2 id="titulo-detalle"></h2>
+    <p id="resumen"></p>
+    <h3>Plan de cuotas</h3>
+    <div class="tabla">
+      <table>
+        <thead><tr><th>N.º</th><th>Vence</th><th>Valor</th><th>Pagado</th><th>Estado</th></tr></thead>
+        <tbody id="cuotas"></tbody>
+      </table>
+    </div>
+    <h3>Pagos recibidos</h3>
+    <div class="tabla">
+      <table>
+        <thead><tr><th>Referencia</th><th>Fecha</th><th>Monto</th></tr></thead>
+        <tbody id="pagos"></tbody>
+      </table>
+    </div>
+    <h3>Registrar pago</h3>
+    <form id="form-pago">
+      <label>Monto <input name="monto" type="number" required></label>
+      <label>Fecha del pago <input name="fecha" type="date" required></label>
+      <label>Referencia <input name="referencia" required></label>
+      <button>Registrar</button>
+    </form>
+    <div id="aplicacion"></div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
