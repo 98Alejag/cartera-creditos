@@ -70,22 +70,20 @@ export class CreditosService {
     };
   }
 
-  // cargaInicial solo lo usan los datos de ejemplo, que necesitan pagos de meses anteriores.
-  // El API nunca lo activa.
-  async registrarPago(creditoId: number, dto: RegistrarPagoDto, cargaInicial = false) {
+  async registrarPago(creditoId: number, dto: RegistrarPagoDto) {
     if (dto.fecha > hoyColombia()) {
       throw new BadRequestException('La fecha del pago no puede ser futura');
     }
     try {
-      return await this.guardarPago(creditoId, dto, cargaInicial);
+      return await this.guardarPago(creditoId, dto);
     } catch (error: any) {
       // Otra petición guardó la misma referencia al mismo tiempo. El segundo intento la encuentra.
-      if (error?.code === 'ER_DUP_ENTRY') return this.guardarPago(creditoId, dto, cargaInicial);
+      if (error?.code === 'ER_DUP_ENTRY') return this.guardarPago(creditoId, dto);
       throw error;
     }
   }
 
-  private guardarPago(creditoId: number, dto: RegistrarPagoDto, cargaInicial: boolean) {
+  private guardarPago(creditoId: number, dto: RegistrarPagoDto) {
     return this.db.transaction('READ COMMITTED', async (tx) => {
       // Bloquea el crédito: dos pagos del mismo crédito se procesan uno después del otro.
       const credito = await tx.findOne(Credito, { where: { id: creditoId }, lock: { mode: 'pessimistic_write' } });
@@ -100,12 +98,6 @@ export class CreditosService {
           throw new ConflictException(`La referencia ${existente.referencia} ya se usó en otro pago`);
         }
         return this.respuestaPago(tx, existente, true);
-      }
-
-      // No se registran pagos con fecha anterior a hoy. Va después de R7 para que
-      // reintentar al día siguiente un pago ya guardado no falle.
-      if (!cargaInicial && dto.fecha < hoyColombia()) {
-        throw new BadRequestException('La fecha del pago no puede ser anterior a hoy');
       }
 
       const cuotas = await tx.find(Cuota, { where: { creditoId }, order: { numero: 'ASC' } });

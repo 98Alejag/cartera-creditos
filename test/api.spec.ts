@@ -92,11 +92,9 @@ describe('API de créditos', () => {
     await http().post('/api/creditos').send({ ...base, ...cambio }).expect(400);
   });
 
-  it('rechaza una fecha anterior a hoy sin guardar nada', async () => {
+  it('acepta un pago con fecha anterior a hoy', async () => {
     const credito = await crear();
-    await pagar(credito.id, 1000, 'P-1', '2026-01-15').expect(400);
-    const detalle = (await http().get(`/api/creditos/${credito.id}`)).body;
-    expect(detalle.pagos).toHaveLength(0);
+    await pagar(credito.id, 1000, 'P-1', '2026-01-15').expect(201);
   });
 
   it('lista solo los créditos activos de una cédula completa', async () => {

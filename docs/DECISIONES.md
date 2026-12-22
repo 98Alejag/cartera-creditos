@@ -13,9 +13,8 @@ El enunciado deja puntos abiertos. Estas son las decisiones.
 | Mora | Más de 3 días de vencida. Con 3 días sigue al día. |
 | Celular del crédito | Se guarda marca y modelo. Un cliente puede tener varios créditos abiertos y así se distinguen. |
 | Colores | Tomados de celutecn.com. No uso su logo. |
-| Fecha del pago | Solo hoy. El enunciado prohíbe fechas futuras y yo agregué que tampoco se admiten anteriores, para evitar registros retroactivos. |
+| Fecha del pago | No puede ser futura. Se permiten fechas anteriores para registrar pagos atrasados, incluso antes del inicio del crédito. |
 | Fecha de inicio posterior a hoy | Se permite. El ejemplo del enunciado tiene inicio en 2027. |
-| Datos de ejemplo | Cargan pagos de meses anteriores sin pasar por el API. |
 | Orden de aplicación | Los pagos se aplican en el orden en que se registran. |
 | Redondeo | Medio peso o más sube. |
 | Límites | Equipo entre $1.000 y $100.000.000. |

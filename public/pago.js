@@ -1,10 +1,10 @@
 const formCliente = $('#form-cliente');
 const form = $('#form-pago');
-// El formulario solo permite hoy. El API vuelve a validarlo.
+// El formulario propone hoy y no deja elegir fechas futuras. El API vuelve a validarlo.
 const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota' }).format(new Date());
 
 function prepararFecha() {
-  form.fecha.min = form.fecha.max = form.fecha.value = hoy;
+  form.fecha.max = form.fecha.value = hoy;
 }
 
 // Una tarjeta por cada crédito activo del cliente.
