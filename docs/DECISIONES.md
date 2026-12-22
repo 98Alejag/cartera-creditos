@@ -1,0 +1,25 @@
+# Decisiones
+
+El enunciado deja puntos abiertos. Estas son las decisiones.
+
+| Tema | Decisión |
+| --- | --- |
+| Tecnología | NestJS en lugar de Laravel, porque es la que conozco. MySQL como en Celutecn. |
+| Referencia repetida con los mismos datos | Responde 200, devuelve el pago original y no guarda otro. |
+| Referencia repetida con otro monto, fecha o crédito | Responde 409. Devolver éxito ocultaría un error de digitación. |
+| Mayúsculas en la referencia | `abc` y `ABC` son la misma referencia. |
+| Estado de crédito y saldo | No se guardan. La vista `vista_creditos` los calcula. |
+| Fecha de hoy | La de Colombia (UTC-5). |
+| Mora | Más de 3 días de vencida. Con 3 días sigue al día. |
+| Fecha de pago anterior al inicio | Se permite. El ejemplo del enunciado tiene inicio en 2027. |
+| Orden de aplicación | Los pagos se aplican en el orden en que se registran. |
+| Redondeo | Medio peso o más sube. |
+| Límites | Equipo entre $1.000 y $100.000.000. |
+| Pagos simultáneos | El crédito se bloquea durante el pago. La referencia tiene índice único. |
+
+## Limitaciones
+
+- No hay inicio de sesión (no lo pide el enunciado).
+- La lista no tiene paginación.
+- No hay anulación de pagos en la interfaz. Se hace con `db/anular-pago.sql`.
+- Las cuotas vencidas sin mora (1 a 3 días) se muestran como "Vencida" en el plan y el crédito sigue al día.
